@@ -1,16 +1,11 @@
 ---
-theme: default
-background: https://cover.sli.dev
-title: Welcome to Slidev
-info: |
-  ## Slidev Starter Template
-  Presentation slides for developers.
-class: text-center
+theme: ./theme
+title: レトロスペクティブ再考
 highlighter: shiki
 drawings:
   persist: false
-transition: slide-left
 mdc: true
+layout: cover
 ---
 # レトロスペクティブ再考
 
@@ -29,12 +24,17 @@ mdc: true
 アジャイルコーチとして色々なレトロスペクティブを見てきましたが、うまくいってるチームもうまくいってないチームも自分たちのレトロスペクティブの自己評価ができないがために、羅針盤を失い瞑想していくことがありました。コーチとして、羅針盤の作り方を伝える必要を感じてこの資料を作成しました。
 
 ---
+layout: section
+---
 
 # まずは基本に立ち返る
 
 * 以外と読まれていないスクラムガイド
 * 新しいものよりまずは基本もキから
 
+---
+layout: quote
+source: スクラムガイド 2020
 ---
 
 # スクラムガイドを再読
@@ -45,20 +45,30 @@ mdc: true
 
 # スクラムガイドを読み解く
 
+**検査対象（スプリント）**
 
-* 検査対象
-    * スプリント
-    * 検査項目
-    * 個⼈
-    * 相互作⽤
-    * プロセス
-    * ツール
-    * 完成の定義
-* 検査内容
-    * 問題がどのように解決されたか？
-* アクションの特定方式
-    * high impact 
+* 個⼈
+* 相互作⽤
+* プロセス
+* ツール
+* 完成の定義
 
+::right::
+
+**検査内容**
+
+* 何がうまくいったか？
+* どんな問題が発⽣したか？
+* 問題がどのように解決されたか？
+
+**アクションの特定方式**
+
+* 最も影響の⼤きいもの（high impact）を優先
+* 次のスプリントバックログに追加可能
+
+---
+layout: quote
+source: スクラムガイド 2020 / ryuzee.com
 ---
 
 # 品質と効果とは何か？
@@ -82,6 +92,8 @@ mdc: true
 
 他の古典的な書籍から基礎を掘り下げてみよう。
 
+---
+layout: section
 ---
 
 # もう一歩踏み込む
@@ -138,6 +150,8 @@ mdc: true
 ---
 # 何が変化できますか？
 
+---
+layout: cover
 ---
 
 # 良いレトロスペクティブがわかりましたか？

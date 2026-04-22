@@ -1,0 +1,318 @@
+:root {
+  --note-bg: #fdf9f0;
+  --note-bg-page: #faf5e8;
+  --note-ink: #2b2a28;
+  --note-ink-muted: rgba(43, 42, 40, 0.55);
+  --note-rule: rgba(80, 70, 60, 0.13);
+  --note-rule-dark: rgba(80, 70, 60, 0.28);
+  --note-accent: #b5533c;
+  --note-accent-light: rgba(181, 83, 60, 0.12);
+  --note-gutter: rgba(80, 70, 60, 0.18);
+  --note-border: rgba(80, 70, 60, 0.22);
+  --note-line-height: 1.8em;
+  --note-font-size: 0.85em;
+}
+
+/* ─── Base layout ─── */
+.slidev-layout {
+  background-color: var(--note-bg);
+  color: var(--note-ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: var(--note-font-size);
+  line-height: var(--note-line-height);
+}
+
+/* Ruled lines across all slides */
+.slidev-layout::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent calc(var(--note-line-height) - 1px),
+    var(--note-rule) calc(var(--note-line-height) - 1px),
+    var(--note-rule) var(--note-line-height)
+  );
+  background-size: 100% var(--note-line-height);
+  z-index: 0;
+}
+
+/* ─── Typography ─── */
+.slidev-layout h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.7em;
+  font-weight: 700;
+  color: var(--note-ink);
+  border-bottom: 2px solid var(--note-rule-dark);
+  padding-bottom: 0.15em;
+  margin-bottom: 0.5em;
+  line-height: 1.4;
+}
+
+.slidev-layout h1 + p {
+  margin-top: -0.25em;
+  opacity: 0.6;
+  margin-bottom: 0.8em;
+}
+
+.slidev-layout h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.25em;
+  font-weight: 600;
+  color: var(--note-accent);
+  margin-top: 1em;
+  margin-bottom: 0.3em;
+  border-left: 3px solid var(--note-accent);
+  padding-left: 0.5em;
+}
+
+.slidev-layout h3 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1em;
+  font-weight: 700;
+  margin-top: 0.8em;
+  margin-bottom: 0.2em;
+  color: var(--note-ink);
+}
+
+.slidev-layout p {
+  line-height: var(--note-line-height);
+  margin-bottom: 0.5em;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  padding-left: 1.4em;
+  margin-bottom: 0.5em;
+}
+
+.slidev-layout li {
+  line-height: var(--note-line-height);
+  margin-bottom: 0.1em;
+}
+
+.slidev-layout li::marker {
+  color: var(--note-accent);
+}
+
+.slidev-layout blockquote {
+  border-left: 4px solid var(--note-accent);
+  background: var(--note-accent-light);
+  margin: 0.6em 0;
+  padding: 0.5em 1em;
+  font-style: normal;
+  color: var(--note-ink);
+  border-radius: 0 4px 4px 0;
+}
+
+.slidev-layout blockquote p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.slidev-layout a {
+  color: var(--note-accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(181, 83, 60, 0.4);
+}
+
+.slidev-layout strong {
+  color: var(--note-accent);
+  font-weight: 700;
+}
+
+/* ─── Note spread (default layout) ─── */
+.note-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  background: var(--note-bg);
+  position: relative;
+}
+
+.note-spread--single {
+  grid-template-columns: 1fr;
+}
+
+.note-spread--single .note-page--left {
+  border-right: none;
+  box-shadow: none;
+}
+
+.note-page {
+  position: relative;
+  padding: 2.2em 2em 1.5em;
+  overflow-y: auto;
+  background: var(--note-bg-page);
+  z-index: 1;
+}
+
+.note-page--left {
+  border-right: 1px solid var(--note-border);
+  box-shadow: 3px 0 8px -3px var(--note-gutter);
+}
+
+/* Central binding shadow */
+.note-spread:not(.note-spread--single)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(80, 70, 60, 0.08) 20%,
+    rgba(80, 70, 60, 0.18) 50%,
+    rgba(80, 70, 60, 0.08) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── Cover layout ─── */
+.slidev-layout.cover {
+  background: var(--note-ink);
+  color: var(--note-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.slidev-layout.cover::before {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent calc(var(--note-line-height) - 1px),
+    rgba(253, 249, 240, 0.06) calc(var(--note-line-height) - 1px),
+    rgba(253, 249, 240, 0.06) var(--note-line-height)
+  );
+}
+
+.cover-inner {
+  text-align: center;
+  border: 1px solid rgba(253, 249, 240, 0.25);
+  padding: 2.5em 3em;
+  position: relative;
+  z-index: 1;
+  max-width: 70%;
+}
+
+.cover-inner h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.4em;
+  font-weight: 700;
+  color: var(--note-bg);
+  border-bottom: 1px solid rgba(253, 249, 240, 0.3);
+  padding-bottom: 0.3em;
+  margin-bottom: 0.4em;
+  line-height: 1.4;
+}
+
+.cover-meta {
+  font-size: 0.75em;
+  color: rgba(253, 249, 240, 0.55);
+  margin-top: 1.2em;
+  line-height: 1.6;
+}
+
+/* ─── Section layout ─── */
+.slidev-layout.section {
+  background: var(--note-bg);
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 3em;
+  position: relative;
+}
+
+.section-inner {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2em;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.section-marker {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 4em;
+  font-weight: 700;
+  color: var(--note-accent);
+  opacity: 0.35;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.section-content {
+  flex: 1;
+  border-left: 3px solid var(--note-accent);
+  padding-left: 1em;
+}
+
+.section-content h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2em;
+  font-weight: 700;
+  color: var(--note-ink);
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0.3em;
+}
+
+.section-content p {
+  color: var(--note-ink-muted);
+  font-size: 0.9em;
+}
+
+/* ─── Quote layout ─── */
+.slidev-layout.quote {
+  background: var(--note-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2em 4em;
+  position: relative;
+}
+
+.quote-body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+}
+
+.quote-body blockquote,
+.slidev-layout.quote p,
+.slidev-layout.quote ul {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9em;
+  line-height: 1.9;
+}
+
+.quote-source {
+  display: block;
+  text-align: right;
+  font-size: 0.72em;
+  color: var(--note-ink-muted);
+  margin-top: 1em;
+  font-style: normal;
+  position: relative;
+  z-index: 1;
+}
+
+.quote-source::before {
+  content: '― ';
+}

@@ -1,0 +1,19 @@
+{
+  "name": "slidev-theme-reretro",
+  "version": "0.1.0",
+  "description": "Notebook-style theme for re:retro",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "slidev": {
+    "defaults": {
+      "transition": "slide-left",
+      "fonts": {
+        "sans": "Noto Sans JP",
+        "serif": "Noto Serif JP",
+        "mono": "Fira Code"
+      }
+    }
+  }
+}
