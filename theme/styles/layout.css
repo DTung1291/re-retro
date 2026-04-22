@@ -98,18 +98,19 @@
 }
 
 .slidev-layout blockquote {
-  border-left: 4px solid var(--note-accent);
-  background: var(--note-accent-light);
-  margin: 0.6em 0;
-  padding: 0.5em 1em;
+  font-family: 'Noto Serif JP', serif;
+  background-color: rgb(255,255,255,0.3);  
+  font-size: 0.9em;
+  line-height: 1.9;
   font-style: normal;
-  color: var(--note-ink);
-  border-radius: 0 4px 4px 0;
+  text-align: center;
+  margin: 1em auto;
+  max-width: 80%;
 }
 
 .slidev-layout blockquote p {
   margin: 0;
-  line-height: 1.7;
+  line-height: 1.9;
 }
 
 .slidev-layout a {
@@ -315,4 +316,13 @@
 
 .quote-source::before {
   content: '― ';
+}
+
+table {
+    font-size: 7pt;
+}
+.slidev-layout td, .slidev-layout th {
+    padding: 0.5em;
+    padding-top: 0.6em;
+    padding-bottom: 0.6em;
 }

@@ -2,9 +2,9 @@
   "name": "re-retro",
   "private": true,
   "scripts": {
-    "build": "slidev build",
+    "build": "./node_modules/.bin/slidev build",
     "dev": "./node_modules/.bin/slidev --open",
-    "export": "slidev export"
+    "export": "./node_modules/.bin/slidev export"
   },
   "dependencies": {
     "@oxc-parser/binding-linux-x64-gnu": "^0.124.0",
