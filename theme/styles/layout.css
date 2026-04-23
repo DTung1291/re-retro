@@ -55,6 +55,7 @@
   margin-top: -0.25em;
   opacity: 0.6;
   margin-bottom: 0.8em;
+  font-size: 0.93em
 }
 
 .slidev-layout h2 {
@@ -100,7 +101,7 @@
 .slidev-layout blockquote {
   font-family: 'Noto Serif JP', serif;
   background-color: rgb(255,255,255,0.3);  
-  font-size: 0.9em;
+  font-size: 1em;
   line-height: 1.9;
   font-style: normal;
   text-align: center;
@@ -318,11 +319,3 @@
   content: '― ';
 }
 
-table {
-    font-size: 7pt;
-}
-.slidev-layout td, .slidev-layout th {
-    padding: 0.5em;
-    padding-top: 0.6em;
-    padding-bottom: 0.6em;
-}

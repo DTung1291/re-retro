@@ -3,8 +3,11 @@
   "private": true,
   "scripts": {
     "build": "./node_modules/.bin/slidev build",
+    "build:en": "./node_modules/.bin/slidev build slides.en.md --base /en/ -o dist/en",
     "dev": "./node_modules/.bin/slidev --open",
-    "export": "./node_modules/.bin/slidev export"
+    "dev:en": "./node_modules/.bin/slidev slides.en.md --open",
+    "export": "./node_modules/.bin/slidev export",
+    "export:en": "./node_modules/.bin/slidev export slides.en.md"
   },
   "dependencies": {
     "@oxc-parser/binding-linux-x64-gnu": "^0.124.0",
