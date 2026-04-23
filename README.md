@@ -2,7 +2,7 @@
 
 A Slidev presentation on how to self-evaluate and improve your retrospectives.
 
-Available in Japanese (`slides.md`) and English (`slides.en.md`).
+Available in 日本語 (`slides.md`) and English (`slides.en.md`).
 
 ## Development
 
@@ -19,7 +19,7 @@ npm run dev:en
 ## Build
 
 ```bash
-# Japanese
+# 日本語
 npm run build
 
 # English
