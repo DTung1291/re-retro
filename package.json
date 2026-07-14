@@ -4,13 +4,15 @@
   "scripts": {
     "build": "./node_modules/.bin/slidev build",
     "build:en": "./node_modules/.bin/slidev build slides.en.md --base /en/ -o dist/en",
+    "build:vn": "./node_modules/.bin/slidev build slides.vn.md --base /vn/ -o dist/vn",
     "dev": "./node_modules/.bin/slidev --open",
     "dev:en": "./node_modules/.bin/slidev slides.en.md --open",
+    "dev:vn": "./node_modules/.bin/slidev slides.vn.md --open",
     "export": "./node_modules/.bin/slidev export",
-    "export:en": "./node_modules/.bin/slidev export slides.en.md"
+    "export:en": "./node_modules/.bin/slidev export slides.en.md",
+    "export:vn": "./node_modules/.bin/slidev export slides.vn.md"
   },
   "dependencies": {
-    "@oxc-parser/binding-linux-x64-gnu": "^0.124.0",
     "@slidev/cli": "^52.14.2",
     "@slidev/theme-default": "latest"
   }
